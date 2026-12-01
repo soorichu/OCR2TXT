@@ -1,0 +1,128 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:orientation="vertical"
+    android:background="#FFFFFF">
+
+    <!-- 상단 OCR 언어 및 양면 분할 선택 바 -->
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="horizontal"
+        android:gravity="center_vertical"
+        android:paddingHorizontal="10dp"
+        android:paddingVertical="4dp"
+        android:background="#F5F5F5">
+
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="언어:"
+            android:textColor="#000000"
+            android:textStyle="bold"
+            android:layout_marginEnd="6dp" />
+
+        <Spinner
+            android:id="@+id/spinnerLanguage"
+            android:layout_width="0dp"
+            android:layout_height="38dp"
+            android:layout_weight="1" />
+
+        <CheckBox
+            android:id="@+id/cbSpreadMode"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="6dp"
+            android:checked="true"
+            android:text="양면 분할"
+            android:textColor="#000000"
+            android:textStyle="bold" />
+    </LinearLayout>
+
+    <!-- 카메라 프리뷰: 기본 weight=3, minHeight=0dp 필수 -->
+    <androidx.camera.view.PreviewView
+        android:id="@+id/previewView"
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="3"
+        android:minHeight="0dp" />
+
+    <!-- 손으로 위아래 드래그하여 영역 크기를 조절하는 경계 핸들 -->
+    <LinearLayout
+        android:id="@+id/dragHandle"
+        android:layout_width="match_parent"
+        android:layout_height="22dp"
+        android:background="#DCDCDC"
+        android:gravity="center"
+        android:orientation="vertical">
+
+        <View
+            android:layout_width="48dp"
+            android:layout_height="4dp"
+            android:background="#757575" />
+    </LinearLayout>
+
+    <TextView
+        android:id="@+id/tvStatus"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:paddingHorizontal="10dp"
+        android:paddingVertical="6dp"
+        android:background="#EEEEEE"
+        android:textColor="#000000"
+        android:textSize="13sp"
+        android:textStyle="bold"
+        android:text="대기 중 ('스캔 시작'을 누른 뒤 화면을 터치해 촬영하세요)" />
+
+    <!-- 텍스트 편집 영역: 기본 weight=1, minHeight=0dp 필수 -->
+    <EditText
+        android:id="@+id/etPreviewText"
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="1"
+        android:minHeight="0dp"
+        android:padding="10dp"
+        android:background="#FAFAFA"
+        android:gravity="top|start"
+        android:inputType="textMultiLine|textNoSuggestions"
+        android:scrollbars="vertical"
+        android:overScrollMode="always"
+        android:textColor="#000000"
+        android:textSize="14sp"
+        android:hint="촬영 후 인식된 텍스트가 표시됩니다. 경계 바를 드래그해 화면 비율을 조절할 수 있습니다." />
+
+    <!-- 하단 제어 버튼 3개 -->
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="horizontal"
+        android:padding="6dp">
+
+        <Button
+            android:id="@+id/btnStartScan"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:layout_marginEnd="4dp"
+            android:text="스캔 시작" />
+
+        <Button
+            android:id="@+id/btnUndoPage"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:layout_marginHorizontal="4dp"
+            android:enabled="false"
+            android:text="마지막 취소" />
+
+        <Button
+            android:id="@+id/btnEndScan"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:layout_marginStart="4dp"
+            android:enabled="false"
+            android:text="스캔 끝 (저장)" />
+    </LinearLayout>
+</LinearLayout>
